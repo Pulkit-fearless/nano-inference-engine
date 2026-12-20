@@ -1,0 +1,24 @@
+[project]
+name = "nanoengine"
+version = "0.1.0"
+description = "An LLM inference engine built from scratch, one component at a time"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5",
+    "bpetok @ git+https://github.com/Pulkit-fearless/bpe-tokenizer",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "transformers>=4.45", "matplotlib>=3.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nanoengine"]
